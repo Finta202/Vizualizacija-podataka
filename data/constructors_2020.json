@@ -1,0 +1,1155 @@
+{
+  "year": 2020,
+  "races": [
+    {
+      "round": 1,
+      "race": "Austrian Grand Prix"
+    },
+    {
+      "round": 2,
+      "race": "Styrian Grand Prix"
+    },
+    {
+      "round": 3,
+      "race": "Hungarian Grand Prix"
+    },
+    {
+      "round": 4,
+      "race": "British Grand Prix"
+    },
+    {
+      "round": 5,
+      "race": "70th Anniversary Grand Prix"
+    },
+    {
+      "round": 6,
+      "race": "Spanish Grand Prix"
+    },
+    {
+      "round": 7,
+      "race": "Belgian Grand Prix"
+    },
+    {
+      "round": 8,
+      "race": "Italian Grand Prix"
+    },
+    {
+      "round": 9,
+      "race": "Tuscan Grand Prix"
+    },
+    {
+      "round": 10,
+      "race": "Russian Grand Prix"
+    },
+    {
+      "round": 11,
+      "race": "Eifel Grand Prix"
+    },
+    {
+      "round": 12,
+      "race": "Portuguese Grand Prix"
+    },
+    {
+      "round": 13,
+      "race": "Emilia Romagna Grand Prix"
+    },
+    {
+      "round": 14,
+      "race": "Turkish Grand Prix"
+    },
+    {
+      "round": 15,
+      "race": "Bahrain Grand Prix"
+    },
+    {
+      "round": 16,
+      "race": "Sakhir Grand Prix"
+    },
+    {
+      "round": 17,
+      "race": "Abu Dhabi Grand Prix"
+    }
+  ],
+  "constructors": [
+    {
+      "team": "Mercedes",
+      "finalPoints": 573.0,
+      "values": [
+        {
+          "round": 1,
+          "race": "Austrian Grand Prix",
+          "points": 37.0,
+          "total": 37.0
+        },
+        {
+          "round": 2,
+          "race": "Styrian Grand Prix",
+          "points": 43.0,
+          "total": 80.0
+        },
+        {
+          "round": 3,
+          "race": "Hungarian Grand Prix",
+          "points": 41.0,
+          "total": 121.0
+        },
+        {
+          "round": 4,
+          "race": "British Grand Prix",
+          "points": 25.0,
+          "total": 146.0
+        },
+        {
+          "round": 5,
+          "race": "70th Anniversary Grand Prix",
+          "points": 34.0,
+          "total": 180.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 41.0,
+          "total": 221.0
+        },
+        {
+          "round": 7,
+          "race": "Belgian Grand Prix",
+          "points": 43.0,
+          "total": 264.0
+        },
+        {
+          "round": 8,
+          "race": "Italian Grand Prix",
+          "points": 17.0,
+          "total": 281.0
+        },
+        {
+          "round": 9,
+          "race": "Tuscan Grand Prix",
+          "points": 44.0,
+          "total": 325.0
+        },
+        {
+          "round": 10,
+          "race": "Russian Grand Prix",
+          "points": 41.0,
+          "total": 366.0
+        },
+        {
+          "round": 11,
+          "race": "Eifel Grand Prix",
+          "points": 25.0,
+          "total": 391.0
+        },
+        {
+          "round": 12,
+          "race": "Portuguese Grand Prix",
+          "points": 44.0,
+          "total": 435.0
+        },
+        {
+          "round": 13,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 44.0,
+          "total": 479.0
+        },
+        {
+          "round": 14,
+          "race": "Turkish Grand Prix",
+          "points": 25.0,
+          "total": 504.0
+        },
+        {
+          "round": 15,
+          "race": "Bahrain Grand Prix",
+          "points": 29.0,
+          "total": 533.0
+        },
+        {
+          "round": 16,
+          "race": "Sakhir Grand Prix",
+          "points": 7.0,
+          "total": 540.0
+        },
+        {
+          "round": 17,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 33.0,
+          "total": 573.0
+        }
+      ]
+    },
+    {
+      "team": "Red Bull Racing",
+      "finalPoints": 319.0,
+      "values": [
+        {
+          "round": 1,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Styrian Grand Prix",
+          "points": 27.0,
+          "total": 27.0
+        },
+        {
+          "round": 3,
+          "race": "Hungarian Grand Prix",
+          "points": 28.0,
+          "total": 55.0
+        },
+        {
+          "round": 4,
+          "race": "British Grand Prix",
+          "points": 23.0,
+          "total": 78.0
+        },
+        {
+          "round": 5,
+          "race": "70th Anniversary Grand Prix",
+          "points": 35.0,
+          "total": 113.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 22.0,
+          "total": 135.0
+        },
+        {
+          "round": 7,
+          "race": "Belgian Grand Prix",
+          "points": 23.0,
+          "total": 158.0
+        },
+        {
+          "round": 8,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 158.0
+        },
+        {
+          "round": 9,
+          "race": "Tuscan Grand Prix",
+          "points": 15.0,
+          "total": 173.0
+        },
+        {
+          "round": 10,
+          "race": "Russian Grand Prix",
+          "points": 19.0,
+          "total": 192.0
+        },
+        {
+          "round": 11,
+          "race": "Eifel Grand Prix",
+          "points": 19.0,
+          "total": 211.0
+        },
+        {
+          "round": 12,
+          "race": "Portuguese Grand Prix",
+          "points": 15.0,
+          "total": 226.0
+        },
+        {
+          "round": 13,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 226.0
+        },
+        {
+          "round": 14,
+          "race": "Turkish Grand Prix",
+          "points": 14.0,
+          "total": 240.0
+        },
+        {
+          "round": 15,
+          "race": "Bahrain Grand Prix",
+          "points": 34.0,
+          "total": 274.0
+        },
+        {
+          "round": 16,
+          "race": "Sakhir Grand Prix",
+          "points": 8.0,
+          "total": 282.0
+        },
+        {
+          "round": 17,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 37.0,
+          "total": 319.0
+        }
+      ]
+    },
+    {
+      "team": "McLaren",
+      "finalPoints": 202.0,
+      "values": [
+        {
+          "round": 1,
+          "race": "Austrian Grand Prix",
+          "points": 26.0,
+          "total": 26.0
+        },
+        {
+          "round": 2,
+          "race": "Styrian Grand Prix",
+          "points": 13.0,
+          "total": 39.0
+        },
+        {
+          "round": 3,
+          "race": "Hungarian Grand Prix",
+          "points": 2.0,
+          "total": 41.0
+        },
+        {
+          "round": 4,
+          "race": "British Grand Prix",
+          "points": 10.0,
+          "total": 51.0
+        },
+        {
+          "round": 5,
+          "race": "70th Anniversary Grand Prix",
+          "points": 2.0,
+          "total": 53.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 9.0,
+          "total": 62.0
+        },
+        {
+          "round": 7,
+          "race": "Belgian Grand Prix",
+          "points": 6.0,
+          "total": 68.0
+        },
+        {
+          "round": 8,
+          "race": "Italian Grand Prix",
+          "points": 30.0,
+          "total": 98.0
+        },
+        {
+          "round": 9,
+          "race": "Tuscan Grand Prix",
+          "points": 8.0,
+          "total": 106.0
+        },
+        {
+          "round": 10,
+          "race": "Russian Grand Prix",
+          "points": 0.0,
+          "total": 106.0
+        },
+        {
+          "round": 11,
+          "race": "Eifel Grand Prix",
+          "points": 10.0,
+          "total": 116.0
+        },
+        {
+          "round": 12,
+          "race": "Portuguese Grand Prix",
+          "points": 8.0,
+          "total": 124.0
+        },
+        {
+          "round": 13,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 10.0,
+          "total": 134.0
+        },
+        {
+          "round": 14,
+          "race": "Turkish Grand Prix",
+          "points": 15.0,
+          "total": 149.0
+        },
+        {
+          "round": 15,
+          "race": "Bahrain Grand Prix",
+          "points": 22.0,
+          "total": 171.0
+        },
+        {
+          "round": 16,
+          "race": "Sakhir Grand Prix",
+          "points": 13.0,
+          "total": 184.0
+        },
+        {
+          "round": 17,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 18.0,
+          "total": 202.0
+        }
+      ]
+    },
+    {
+      "team": "Racing Point",
+      "finalPoints": 195.0,
+      "values": [
+        {
+          "round": 1,
+          "race": "Austrian Grand Prix",
+          "points": 8.0,
+          "total": 8.0
+        },
+        {
+          "round": 2,
+          "race": "Styrian Grand Prix",
+          "points": 14.0,
+          "total": 22.0
+        },
+        {
+          "round": 3,
+          "race": "Hungarian Grand Prix",
+          "points": 18.0,
+          "total": 40.0
+        },
+        {
+          "round": 4,
+          "race": "British Grand Prix",
+          "points": 2.0,
+          "total": 42.0
+        },
+        {
+          "round": 5,
+          "race": "70th Anniversary Grand Prix",
+          "points": 14.0,
+          "total": 56.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 22.0,
+          "total": 78.0
+        },
+        {
+          "round": 7,
+          "race": "Belgian Grand Prix",
+          "points": 3.0,
+          "total": 81.0
+        },
+        {
+          "round": 8,
+          "race": "Italian Grand Prix",
+          "points": 16.0,
+          "total": 97.0
+        },
+        {
+          "round": 9,
+          "race": "Tuscan Grand Prix",
+          "points": 10.0,
+          "total": 107.0
+        },
+        {
+          "round": 10,
+          "race": "Russian Grand Prix",
+          "points": 12.0,
+          "total": 119.0
+        },
+        {
+          "round": 11,
+          "race": "Eifel Grand Prix",
+          "points": 16.0,
+          "total": 135.0
+        },
+        {
+          "round": 12,
+          "race": "Portuguese Grand Prix",
+          "points": 6.0,
+          "total": 141.0
+        },
+        {
+          "round": 13,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 8.0,
+          "total": 149.0
+        },
+        {
+          "round": 14,
+          "race": "Turkish Grand Prix",
+          "points": 20.0,
+          "total": 169.0
+        },
+        {
+          "round": 15,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 169.0
+        },
+        {
+          "round": 16,
+          "race": "Sakhir Grand Prix",
+          "points": 40.0,
+          "total": 209.0
+        },
+        {
+          "round": 17,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 1.0,
+          "total": 195.0
+        }
+      ]
+    },
+    {
+      "team": "Renault",
+      "finalPoints": 181.0,
+      "values": [
+        {
+          "round": 1,
+          "race": "Austrian Grand Prix",
+          "points": 4.0,
+          "total": 4.0
+        },
+        {
+          "round": 2,
+          "race": "Styrian Grand Prix",
+          "points": 4.0,
+          "total": 8.0
+        },
+        {
+          "round": 3,
+          "race": "Hungarian Grand Prix",
+          "points": 4.0,
+          "total": 12.0
+        },
+        {
+          "round": 4,
+          "race": "British Grand Prix",
+          "points": 20.0,
+          "total": 32.0
+        },
+        {
+          "round": 5,
+          "race": "70th Anniversary Grand Prix",
+          "points": 4.0,
+          "total": 36.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 36.0
+        },
+        {
+          "round": 7,
+          "race": "Belgian Grand Prix",
+          "points": 23.0,
+          "total": 59.0
+        },
+        {
+          "round": 8,
+          "race": "Italian Grand Prix",
+          "points": 12.0,
+          "total": 71.0
+        },
+        {
+          "round": 9,
+          "race": "Tuscan Grand Prix",
+          "points": 12.0,
+          "total": 83.0
+        },
+        {
+          "round": 10,
+          "race": "Russian Grand Prix",
+          "points": 16.0,
+          "total": 99.0
+        },
+        {
+          "round": 11,
+          "race": "Eifel Grand Prix",
+          "points": 15.0,
+          "total": 114.0
+        },
+        {
+          "round": 12,
+          "race": "Portuguese Grand Prix",
+          "points": 6.0,
+          "total": 120.0
+        },
+        {
+          "round": 13,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 15.0,
+          "total": 135.0
+        },
+        {
+          "round": 14,
+          "race": "Turkish Grand Prix",
+          "points": 1.0,
+          "total": 136.0
+        },
+        {
+          "round": 15,
+          "race": "Bahrain Grand Prix",
+          "points": 8.0,
+          "total": 144.0
+        },
+        {
+          "round": 16,
+          "race": "Sakhir Grand Prix",
+          "points": 28.0,
+          "total": 172.0
+        },
+        {
+          "round": 17,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 9.0,
+          "total": 181.0
+        }
+      ]
+    },
+    {
+      "team": "Ferrari",
+      "finalPoints": 131.0,
+      "values": [
+        {
+          "round": 1,
+          "race": "Austrian Grand Prix",
+          "points": 19.0,
+          "total": 19.0
+        },
+        {
+          "round": 2,
+          "race": "Styrian Grand Prix",
+          "points": 0.0,
+          "total": 19.0
+        },
+        {
+          "round": 3,
+          "race": "Hungarian Grand Prix",
+          "points": 8.0,
+          "total": 27.0
+        },
+        {
+          "round": 4,
+          "race": "British Grand Prix",
+          "points": 16.0,
+          "total": 43.0
+        },
+        {
+          "round": 5,
+          "race": "70th Anniversary Grand Prix",
+          "points": 12.0,
+          "total": 55.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 6.0,
+          "total": 61.0
+        },
+        {
+          "round": 7,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 61.0
+        },
+        {
+          "round": 8,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 61.0
+        },
+        {
+          "round": 9,
+          "race": "Tuscan Grand Prix",
+          "points": 5.0,
+          "total": 66.0
+        },
+        {
+          "round": 10,
+          "race": "Russian Grand Prix",
+          "points": 8.0,
+          "total": 74.0
+        },
+        {
+          "round": 11,
+          "race": "Eifel Grand Prix",
+          "points": 6.0,
+          "total": 80.0
+        },
+        {
+          "round": 12,
+          "race": "Portuguese Grand Prix",
+          "points": 13.0,
+          "total": 93.0
+        },
+        {
+          "round": 13,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 10.0,
+          "total": 103.0
+        },
+        {
+          "round": 14,
+          "race": "Turkish Grand Prix",
+          "points": 27.0,
+          "total": 130.0
+        },
+        {
+          "round": 15,
+          "race": "Bahrain Grand Prix",
+          "points": 1.0,
+          "total": 131.0
+        },
+        {
+          "round": 16,
+          "race": "Sakhir Grand Prix",
+          "points": 0.0,
+          "total": 131.0
+        },
+        {
+          "round": 17,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 131.0
+        }
+      ]
+    },
+    {
+      "team": "AlphaTauri",
+      "finalPoints": 107.0,
+      "values": [
+        {
+          "round": 1,
+          "race": "Austrian Grand Prix",
+          "points": 6.0,
+          "total": 6.0
+        },
+        {
+          "round": 2,
+          "race": "Styrian Grand Prix",
+          "points": 1.0,
+          "total": 7.0
+        },
+        {
+          "round": 3,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 7.0
+        },
+        {
+          "round": 4,
+          "race": "British Grand Prix",
+          "points": 6.0,
+          "total": 13.0
+        },
+        {
+          "round": 5,
+          "race": "70th Anniversary Grand Prix",
+          "points": 1.0,
+          "total": 14.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 2.0,
+          "total": 16.0
+        },
+        {
+          "round": 7,
+          "race": "Belgian Grand Prix",
+          "points": 4.0,
+          "total": 20.0
+        },
+        {
+          "round": 8,
+          "race": "Italian Grand Prix",
+          "points": 27.0,
+          "total": 47.0
+        },
+        {
+          "round": 9,
+          "race": "Tuscan Grand Prix",
+          "points": 6.0,
+          "total": 53.0
+        },
+        {
+          "round": 10,
+          "race": "Russian Grand Prix",
+          "points": 6.0,
+          "total": 59.0
+        },
+        {
+          "round": 11,
+          "race": "Eifel Grand Prix",
+          "points": 8.0,
+          "total": 67.0
+        },
+        {
+          "round": 12,
+          "race": "Portuguese Grand Prix",
+          "points": 10.0,
+          "total": 77.0
+        },
+        {
+          "round": 13,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 12.0,
+          "total": 89.0
+        },
+        {
+          "round": 14,
+          "race": "Turkish Grand Prix",
+          "points": 0.0,
+          "total": 89.0
+        },
+        {
+          "round": 15,
+          "race": "Bahrain Grand Prix",
+          "points": 8.0,
+          "total": 97.0
+        },
+        {
+          "round": 16,
+          "race": "Sakhir Grand Prix",
+          "points": 6.0,
+          "total": 103.0
+        },
+        {
+          "round": 17,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 4.0,
+          "total": 107.0
+        }
+      ]
+    },
+    {
+      "team": "Alfa Romeo Racing",
+      "finalPoints": 8.0,
+      "values": [
+        {
+          "round": 1,
+          "race": "Austrian Grand Prix",
+          "points": 2.0,
+          "total": 2.0
+        },
+        {
+          "round": 2,
+          "race": "Styrian Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 3,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 4,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 5,
+          "race": "70th Anniversary Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 7,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 8,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 9,
+          "race": "Tuscan Grand Prix",
+          "points": 2.0,
+          "total": 4.0
+        },
+        {
+          "round": 10,
+          "race": "Russian Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 11,
+          "race": "Eifel Grand Prix",
+          "points": 1.0,
+          "total": 5.0
+        },
+        {
+          "round": 12,
+          "race": "Portuguese Grand Prix",
+          "points": 0.0,
+          "total": 5.0
+        },
+        {
+          "round": 13,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 3.0,
+          "total": 8.0
+        },
+        {
+          "round": 14,
+          "race": "Turkish Grand Prix",
+          "points": 0.0,
+          "total": 8.0
+        },
+        {
+          "round": 15,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 8.0
+        },
+        {
+          "round": 16,
+          "race": "Sakhir Grand Prix",
+          "points": 0.0,
+          "total": 8.0
+        },
+        {
+          "round": 17,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 8.0
+        }
+      ]
+    },
+    {
+      "team": "Haas F1 Team",
+      "finalPoints": 3.0,
+      "values": [
+        {
+          "round": 1,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Styrian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 3,
+          "race": "Hungarian Grand Prix",
+          "points": 1.0,
+          "total": 1.0
+        },
+        {
+          "round": 4,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 5,
+          "race": "70th Anniversary Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 7,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 8,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 9,
+          "race": "Tuscan Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 10,
+          "race": "Russian Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 11,
+          "race": "Eifel Grand Prix",
+          "points": 2.0,
+          "total": 3.0
+        },
+        {
+          "round": 12,
+          "race": "Portuguese Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 13,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 14,
+          "race": "Turkish Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 15,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 16,
+          "race": "Sakhir Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 17,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        }
+      ]
+    },
+    {
+      "team": "Williams",
+      "finalPoints": 0.0,
+      "values": [
+        {
+          "round": 1,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Styrian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 3,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 4,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 5,
+          "race": "70th Anniversary Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 7,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 8,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 9,
+          "race": "Tuscan Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 10,
+          "race": "Russian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 11,
+          "race": "Eifel Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 12,
+          "race": "Portuguese Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 13,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 14,
+          "race": "Turkish Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 15,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 16,
+          "race": "Sakhir Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 17,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        }
+      ]
+    }
+  ]
+}

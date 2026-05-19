@@ -1,0 +1,3337 @@
+{
+  "year": 2022,
+  "races": [
+    {
+      "round": 1,
+      "race": "Bahrain Grand Prix"
+    },
+    {
+      "round": 2,
+      "race": "Saudi Arabian Grand Prix"
+    },
+    {
+      "round": 3,
+      "race": "Australian Grand Prix"
+    },
+    {
+      "round": 4,
+      "race": "Emilia Romagna Grand Prix"
+    },
+    {
+      "round": 5,
+      "race": "Miami Grand Prix"
+    },
+    {
+      "round": 6,
+      "race": "Spanish Grand Prix"
+    },
+    {
+      "round": 7,
+      "race": "Monaco Grand Prix"
+    },
+    {
+      "round": 8,
+      "race": "Azerbaijan Grand Prix"
+    },
+    {
+      "round": 9,
+      "race": "Canadian Grand Prix"
+    },
+    {
+      "round": 10,
+      "race": "British Grand Prix"
+    },
+    {
+      "round": 11,
+      "race": "Austrian Grand Prix"
+    },
+    {
+      "round": 12,
+      "race": "French Grand Prix"
+    },
+    {
+      "round": 13,
+      "race": "Hungarian Grand Prix"
+    },
+    {
+      "round": 14,
+      "race": "Belgian Grand Prix"
+    },
+    {
+      "round": 15,
+      "race": "Dutch Grand Prix"
+    },
+    {
+      "round": 16,
+      "race": "Italian Grand Prix"
+    },
+    {
+      "round": 17,
+      "race": "Singapore Grand Prix"
+    },
+    {
+      "round": 18,
+      "race": "Japanese Grand Prix"
+    },
+    {
+      "round": 19,
+      "race": "United States Grand Prix"
+    },
+    {
+      "round": 20,
+      "race": "Mexico City Grand Prix"
+    },
+    {
+      "round": 21,
+      "race": "São Paulo Grand Prix"
+    },
+    {
+      "round": 22,
+      "race": "Abu Dhabi Grand Prix"
+    }
+  ],
+  "champion": {
+    "driver": "VER",
+    "name": "Max Verstappen",
+    "team": "Red Bull Racing",
+    "points": 454.0
+  },
+  "standings": [
+    {
+      "driver": "VER",
+      "name": "Max Verstappen",
+      "team": "Red Bull Racing",
+      "points": 454.0
+    },
+    {
+      "driver": "LEC",
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 308.0
+    },
+    {
+      "driver": "PER",
+      "name": "Sergio Perez",
+      "team": "Red Bull Racing",
+      "points": 305.0
+    },
+    {
+      "driver": "RUS",
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 275.0
+    },
+    {
+      "driver": "SAI",
+      "name": "Carlos Sainz",
+      "team": "Ferrari",
+      "points": 246.0
+    },
+    {
+      "driver": "HAM",
+      "name": "Lewis Hamilton",
+      "team": "Mercedes",
+      "points": 240.0
+    },
+    {
+      "driver": "NOR",
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 122.0
+    },
+    {
+      "driver": "OCO",
+      "name": "Esteban Ocon",
+      "team": "Alpine",
+      "points": 92.0
+    },
+    {
+      "driver": "ALO",
+      "name": "Fernando Alonso",
+      "team": "Alpine",
+      "points": 81.0
+    },
+    {
+      "driver": "BOT",
+      "name": "Valtteri Bottas",
+      "team": "Alfa Romeo",
+      "points": 49.0
+    },
+    {
+      "driver": "RIC",
+      "name": "Daniel Ricciardo",
+      "team": "McLaren",
+      "points": 37.0
+    },
+    {
+      "driver": "VET",
+      "name": "Sebastian Vettel",
+      "team": "Aston Martin",
+      "points": 37.0
+    },
+    {
+      "driver": "MAG",
+      "name": "Kevin Magnussen",
+      "team": "Haas F1 Team",
+      "points": 25.0
+    },
+    {
+      "driver": "GAS",
+      "name": "Pierre Gasly",
+      "team": "AlphaTauri",
+      "points": 23.0
+    },
+    {
+      "driver": "STR",
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "points": 18.0
+    },
+    {
+      "driver": "TSU",
+      "name": "Yuki Tsunoda",
+      "team": "AlphaTauri",
+      "points": 12.0
+    },
+    {
+      "driver": "MSC",
+      "name": "Mick Schumacher",
+      "team": "Haas F1 Team",
+      "points": 12.0
+    },
+    {
+      "driver": "ZHO",
+      "name": "Guanyu Zhou",
+      "team": "Alfa Romeo",
+      "points": 6.0
+    },
+    {
+      "driver": "ALB",
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 4.0
+    },
+    {
+      "driver": "LAT",
+      "name": "Nicholas Latifi",
+      "team": "Williams",
+      "points": 2.0
+    },
+    {
+      "driver": "DEV",
+      "name": "Nyck De Vries",
+      "team": "Williams",
+      "points": 2.0
+    },
+    {
+      "driver": "HUL",
+      "name": "Nico Hulkenberg",
+      "team": "Aston Martin",
+      "points": 0.0
+    }
+  ],
+  "series": [
+    {
+      "driver": "VER",
+      "name": "Max Verstappen",
+      "team": "Red Bull Racing",
+      "finalPoints": 454.0,
+      "isChampion": true,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 25.0,
+          "total": 25.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0.0,
+          "total": 25.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 34.0,
+          "total": 59.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 26.0,
+          "total": 85.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 25.0,
+          "total": 110.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 15.0,
+          "total": 125.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 25.0,
+          "total": 150.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 25.0,
+          "total": 175.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 6.0,
+          "total": 181.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 27.0,
+          "total": 208.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 25.0,
+          "total": 233.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 25.0,
+          "total": 258.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 26.0,
+          "total": 284.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 26.0,
+          "total": 310.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 25.0,
+          "total": 335.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 6.0,
+          "total": 341.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 25.0,
+          "total": 366.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 25.0,
+          "total": 391.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 25.0,
+          "total": 416.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 13.0,
+          "total": 429.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 25.0,
+          "total": 454.0
+        }
+      ]
+    },
+    {
+      "driver": "LEC",
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "finalPoints": 308.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 26.0,
+          "total": 26.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 19.0,
+          "total": 45.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 26.0,
+          "total": 71.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 15.0,
+          "total": 86.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 18.0,
+          "total": 104.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 104.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 12.0,
+          "total": 116.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0.0,
+          "total": 116.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 10.0,
+          "total": 126.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 12.0,
+          "total": 138.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 32.0,
+          "total": 170.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0.0,
+          "total": 170.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 8.0,
+          "total": 178.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 8.0,
+          "total": 186.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 15.0,
+          "total": 201.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 18.0,
+          "total": 219.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 18.0,
+          "total": 237.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 15.0,
+          "total": 252.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 15.0,
+          "total": 267.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 8.0,
+          "total": 275.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 15.0,
+          "total": 290.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 18.0,
+          "total": 308.0
+        }
+      ]
+    },
+    {
+      "driver": "PER",
+      "name": "Sergio Perez",
+      "team": "Red Bull Racing",
+      "finalPoints": 305.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 12.0,
+          "total": 12.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 18.0,
+          "total": 30.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 24.0,
+          "total": 54.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 12.0,
+          "total": 66.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 19.0,
+          "total": 85.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 25.0,
+          "total": 110.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 19.0,
+          "total": 129.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0.0,
+          "total": 129.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 18.0,
+          "total": 147.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 4.0,
+          "total": 151.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 12.0,
+          "total": 163.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 10.0,
+          "total": 173.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 18.0,
+          "total": 191.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 10.0,
+          "total": 201.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 9.0,
+          "total": 210.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 25.0,
+          "total": 235.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 18.0,
+          "total": 253.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 12.0,
+          "total": 265.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 15.0,
+          "total": 280.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 10.0,
+          "total": 290.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 15.0,
+          "total": 305.0
+        }
+      ]
+    },
+    {
+      "driver": "RUS",
+      "name": "George Russell",
+      "team": "Mercedes",
+      "finalPoints": 275.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 12.0,
+          "total": 12.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 10.0,
+          "total": 22.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 15.0,
+          "total": 37.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 12.0,
+          "total": 49.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 10.0,
+          "total": 59.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 15.0,
+          "total": 74.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 10.0,
+          "total": 84.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 15.0,
+          "total": 99.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 12.0,
+          "total": 111.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 111.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 17.0,
+          "total": 128.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 15.0,
+          "total": 143.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 15.0,
+          "total": 158.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 12.0,
+          "total": 170.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 18.0,
+          "total": 188.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 15.0,
+          "total": 203.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0.0,
+          "total": 203.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 4.0,
+          "total": 207.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 11.0,
+          "total": 218.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 13.0,
+          "total": 231.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 34.0,
+          "total": 265.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 10.0,
+          "total": 275.0
+        }
+      ]
+    },
+    {
+      "driver": "SAI",
+      "name": "Carlos Sainz",
+      "team": "Ferrari",
+      "finalPoints": 246.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 18.0,
+          "total": 18.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 15.0,
+          "total": 33.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0.0,
+          "total": 33.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 5.0,
+          "total": 38.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 15.0,
+          "total": 53.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 12.0,
+          "total": 65.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 18.0,
+          "total": 83.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0.0,
+          "total": 83.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 19.0,
+          "total": 102.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 25.0,
+          "total": 127.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 6.0,
+          "total": 133.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 11.0,
+          "total": 144.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 12.0,
+          "total": 156.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 15.0,
+          "total": 171.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 4.0,
+          "total": 175.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 12.0,
+          "total": 187.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 15.0,
+          "total": 202.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0.0,
+          "total": 202.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0.0,
+          "total": 202.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 10.0,
+          "total": 212.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 22.0,
+          "total": 234.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 12.0,
+          "total": 246.0
+        }
+      ]
+    },
+    {
+      "driver": "HAM",
+      "name": "Lewis Hamilton",
+      "team": "Mercedes",
+      "finalPoints": 240.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 15.0,
+          "total": 15.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 1.0,
+          "total": 16.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 12.0,
+          "total": 28.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 28.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 8.0,
+          "total": 36.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 10.0,
+          "total": 46.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 4.0,
+          "total": 50.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 12.0,
+          "total": 62.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 15.0,
+          "total": 77.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 16.0,
+          "total": 93.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 16.0,
+          "total": 109.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 18.0,
+          "total": 127.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 19.0,
+          "total": 146.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 146.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 12.0,
+          "total": 158.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 10.0,
+          "total": 168.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 2.0,
+          "total": 170.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 10.0,
+          "total": 180.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 18.0,
+          "total": 198.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 18.0,
+          "total": 216.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 24.0,
+          "total": 240.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 240.0
+        }
+      ]
+    },
+    {
+      "driver": "NOR",
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "finalPoints": 122.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 6.0,
+          "total": 6.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 10.0,
+          "total": 16.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 19.0,
+          "total": 35.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0.0,
+          "total": 35.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 4.0,
+          "total": 39.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 9.0,
+          "total": 48.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 2.0,
+          "total": 50.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0.0,
+          "total": 50.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 8.0,
+          "total": 58.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 6.0,
+          "total": 64.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 6.0,
+          "total": 70.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 6.0,
+          "total": 76.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 76.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 6.0,
+          "total": 82.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 6.0,
+          "total": 88.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 12.0,
+          "total": 100.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 1.0,
+          "total": 101.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 8.0,
+          "total": 109.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 2.0,
+          "total": 111.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 2.0,
+          "total": 113.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 9.0,
+          "total": 122.0
+        }
+      ]
+    },
+    {
+      "driver": "OCO",
+      "name": "Esteban Ocon",
+      "team": "Alpine",
+      "finalPoints": 92.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 6.0,
+          "total": 6.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 8.0,
+          "total": 14.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 6.0,
+          "total": 20.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 20.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 4.0,
+          "total": 24.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 6.0,
+          "total": 30.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0.0,
+          "total": 30.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 1.0,
+          "total": 31.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 8.0,
+          "total": 39.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 39.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 13.0,
+          "total": 52.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 4.0,
+          "total": 56.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 2.0,
+          "total": 58.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 6.0,
+          "total": 64.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 2.0,
+          "total": 66.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 66.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0.0,
+          "total": 66.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 12.0,
+          "total": 78.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0.0,
+          "total": 78.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 4.0,
+          "total": 82.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 4.0,
+          "total": 86.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 6.0,
+          "total": 92.0
+        }
+      ]
+    },
+    {
+      "driver": "ALO",
+      "name": "Fernando Alonso",
+      "team": "Alpine",
+      "finalPoints": 81.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 2.0,
+          "total": 2.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 2.0,
+          "total": 4.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 6.0,
+          "total": 10.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 6.0,
+          "total": 16.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 2.0,
+          "total": 18.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 10.0,
+          "total": 28.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 1.0,
+          "total": 29.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 8.0,
+          "total": 37.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 4.0,
+          "total": 41.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 10.0,
+          "total": 51.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 8.0,
+          "total": 59.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 59.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0.0,
+          "total": 59.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 6.0,
+          "total": 65.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 6.0,
+          "total": 71.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0.0,
+          "total": 71.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 10.0,
+          "total": 81.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 81.0
+        }
+      ]
+    },
+    {
+      "driver": "BOT",
+      "name": "Valtteri Bottas",
+      "team": "Alfa Romeo",
+      "finalPoints": 49.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 8.0,
+          "total": 8.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0.0,
+          "total": 8.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 4.0,
+          "total": 12.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 12.0,
+          "total": 24.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 6.0,
+          "total": 30.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 8.0,
+          "total": 38.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 2.0,
+          "total": 40.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0.0,
+          "total": 40.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 6.0,
+          "total": 46.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 46.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 46.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0.0,
+          "total": 46.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 46.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 46.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0.0,
+          "total": 46.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 46.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0.0,
+          "total": 46.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0.0,
+          "total": 46.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0.0,
+          "total": 46.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 1.0,
+          "total": 47.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 2.0,
+          "total": 49.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 49.0
+        }
+      ]
+    },
+    {
+      "driver": "RIC",
+      "name": "Daniel Ricciardo",
+      "team": "McLaren",
+      "finalPoints": 37.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 8.0,
+          "total": 8.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 3.0,
+          "total": 11.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 4.0,
+          "total": 15.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0.0,
+          "total": 15.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 15.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 2.0,
+          "total": 17.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 2.0,
+          "total": 19.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 19.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 19.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0.0,
+          "total": 19.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 19.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 10.0,
+          "total": 29.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0.0,
+          "total": 29.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0.0,
+          "total": 29.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 6.0,
+          "total": 35.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 0.0,
+          "total": 35.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 2.0,
+          "total": 37.0
+        }
+      ]
+    },
+    {
+      "driver": "VET",
+      "name": "Sebastian Vettel",
+      "team": "Aston Martin",
+      "finalPoints": 37.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 4.0,
+          "total": 4.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 1.0,
+          "total": 5.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 8.0,
+          "total": 13.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0.0,
+          "total": 13.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 2.0,
+          "total": 15.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 15.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0.0,
+          "total": 15.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 1.0,
+          "total": 16.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 4.0,
+          "total": 20.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0.0,
+          "total": 20.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 20.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 4.0,
+          "total": 24.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 8.0,
+          "total": 32.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 4.0,
+          "total": 36.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0.0,
+          "total": 36.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 0.0,
+          "total": 36.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 1.0,
+          "total": 37.0
+        }
+      ]
+    },
+    {
+      "driver": "MAG",
+      "name": "Kevin Magnussen",
+      "team": "Haas F1 Team",
+      "finalPoints": 25.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 10.0,
+          "total": 10.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 2.0,
+          "total": 12.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 3.0,
+          "total": 15.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0.0,
+          "total": 15.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 15.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0.0,
+          "total": 15.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0.0,
+          "total": 15.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0.0,
+          "total": 15.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 1.0,
+          "total": 16.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 6.0,
+          "total": 22.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0.0,
+          "total": 22.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 22.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 22.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0.0,
+          "total": 22.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 22.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0.0,
+          "total": 22.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0.0,
+          "total": 22.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 2.0,
+          "total": 24.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0.0,
+          "total": 24.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 1.0,
+          "total": 25.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 25.0
+        }
+      ]
+    },
+    {
+      "driver": "GAS",
+      "name": "Pierre Gasly",
+      "team": "AlphaTauri",
+      "finalPoints": 23.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 4.0,
+          "total": 4.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 2.0,
+          "total": 6.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 6.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0.0,
+          "total": 6.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 6.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0.0,
+          "total": 6.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 10.0,
+          "total": 16.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0.0,
+          "total": 16.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 16.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 16.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0.0,
+          "total": 16.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 16.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 2.0,
+          "total": 18.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0.0,
+          "total": 18.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 4.0,
+          "total": 22.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 1.0,
+          "total": 23.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0.0,
+          "total": 23.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0.0,
+          "total": 23.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0.0,
+          "total": 23.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 0.0,
+          "total": 23.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 23.0
+        }
+      ]
+    },
+    {
+      "driver": "STR",
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "finalPoints": 18.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 1.0,
+          "total": 1.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 1.0,
+          "total": 2.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 1.0,
+          "total": 3.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 1.0,
+          "total": 4.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 1.0,
+          "total": 5.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 5.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 8.0,
+          "total": 13.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0.0,
+          "total": 13.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0.0,
+          "total": 13.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0.0,
+          "total": 13.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 1.0,
+          "total": 14.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 4.0,
+          "total": 18.0
+        }
+      ]
+    },
+    {
+      "driver": "TSU",
+      "name": "Yuki Tsunoda",
+      "team": "AlphaTauri",
+      "finalPoints": 12.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 4.0,
+          "total": 4.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 6.0,
+          "total": 10.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0.0,
+          "total": 10.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 1.0,
+          "total": 11.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0.0,
+          "total": 11.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 1.0,
+          "total": 12.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        }
+      ]
+    },
+    {
+      "driver": "MSC",
+      "name": "Mick Schumacher",
+      "team": "Haas F1 Team",
+      "finalPoints": 12.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 4.0,
+          "total": 4.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 8.0,
+          "total": 12.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 12.0
+        }
+      ]
+    },
+    {
+      "driver": "ZHO",
+      "name": "Guanyu Zhou",
+      "team": "Alfa Romeo",
+      "finalPoints": 6.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 1.0,
+          "total": 1.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 4.0,
+          "total": 5.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 5.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 5.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0.0,
+          "total": 5.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 5.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 5.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0.0,
+          "total": 5.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 1.0,
+          "total": 6.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0.0,
+          "total": 6.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0.0,
+          "total": 6.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0.0,
+          "total": 6.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0.0,
+          "total": 6.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 0.0,
+          "total": 6.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 6.0
+        }
+      ]
+    },
+    {
+      "driver": "ALB",
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "finalPoints": 4.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 1.0,
+          "total": 1.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 1.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 2.0,
+          "total": 3.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 3.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 1.0,
+          "total": 4.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0,
+          "total": 4.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 4.0
+        }
+      ]
+    },
+    {
+      "driver": "LAT",
+      "name": "Nicholas Latifi",
+      "team": "Williams",
+      "finalPoints": 2.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 2.0,
+          "total": 2.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0.0,
+          "total": 2.0
+        }
+      ]
+    },
+    {
+      "driver": "DEV",
+      "name": "Nyck De Vries",
+      "team": "Williams",
+      "finalPoints": 2.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0,
+          "total": 0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 2.0,
+          "total": 2.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0,
+          "total": 2.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0,
+          "total": 2.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0,
+          "total": 2.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0,
+          "total": 2.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 0,
+          "total": 2.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0,
+          "total": 2.0
+        }
+      ]
+    },
+    {
+      "driver": "HUL",
+      "name": "Nico Hulkenberg",
+      "team": "Aston Martin",
+      "finalPoints": 0.0,
+      "isChampion": false,
+      "values": [
+        {
+          "round": 1,
+          "race": "Bahrain Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 2,
+          "race": "Saudi Arabian Grand Prix",
+          "points": 0.0,
+          "total": 0.0
+        },
+        {
+          "round": 3,
+          "race": "Australian Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 4,
+          "race": "Emilia Romagna Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 5,
+          "race": "Miami Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 6,
+          "race": "Spanish Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 7,
+          "race": "Monaco Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 8,
+          "race": "Azerbaijan Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 9,
+          "race": "Canadian Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 10,
+          "race": "British Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 11,
+          "race": "Austrian Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 12,
+          "race": "French Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 13,
+          "race": "Hungarian Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 14,
+          "race": "Belgian Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 15,
+          "race": "Dutch Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 16,
+          "race": "Italian Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 17,
+          "race": "Singapore Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 18,
+          "race": "Japanese Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 19,
+          "race": "United States Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 20,
+          "race": "Mexico City Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 21,
+          "race": "São Paulo Grand Prix",
+          "points": 0,
+          "total": 0.0
+        },
+        {
+          "round": 22,
+          "race": "Abu Dhabi Grand Prix",
+          "points": 0,
+          "total": 0.0
+        }
+      ]
+    }
+  ]
+}

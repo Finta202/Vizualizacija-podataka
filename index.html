@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formula 1 Data Visualization</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Formula 1 Championships</h1>
+      <p class="subtitle">Progresija kumulativnih bodova kroz sezonu</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        Sezona
+        <select id="yearSelect">
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2021">2021</option>
+          <option value="2020">2020</option>
+        </select>
+      </label>
+
+      <label>
+        Prikaz
+        <select id="viewSelect">
+          <option value="all">Svi vozači</option>
+          <option value="top5">Top 5 vozača</option>
+          <option value="top10">Top 10 vozača</option>
+          <option value="champion">Samo prvak / vodeći</option>
+          <option value="selected">Odabrani vozači</option>
+        </select>
+      </label>
+
+      <label>
+        Konstruktor
+        <select id="teamFilterSelect">
+          <option value="all">Svi konstruktori</option>
+          <option value="selected">Odabrani konstruktori</option>
+        </select>
+      </label>
+
+      <label>
+        Sortiranje
+        <select id="sortSelect">
+          <option value="pointsDesc">Bodovi silazno</option>
+          <option value="pointsAsc">Bodovi uzlazno</option>
+          <option value="nameAsc">Ime A-Z</option>
+          <option value="teamAsc">Tim A-Z</option>
+        </select>
+      </label>
+
+      <button id="loadBtn">↻ Učitaj graf</button>
+    </section>
+
+    <div class="status" id="status"></div>
+
+    <section class="dashboard-card">
+      <div class="chart-header">
+        <div>
+          <h2>Kumulativni bodovi po utrkama</h2>
+          
+        </div>
+
+        <div class="round-control">
+          <label>
+            <span class="round-label" id="roundLabel">Utrka: sve</span>
+            <input id="roundSlider" type="range" min="1" max="1" value="1" />
+          </label>
+          <button id="playBtn" class="secondary">▶ Animacija</button>
+        </div>
+      </div>
+
+      <div class="chart-layout">
+        <svg id="chart"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <section class="standings-panel">
+        <h2 id="standingsTitle">Svi vozači</h2>
+        <div class="standings-grid">
+          <div class="podium" id="podium"></div>
+          <div class="standings-list" id="standingsList"></div>
+        </div>
+      </section>
+    </section>
+
+        <section class="dashboard-card" style="margin-top:18px;">
+      <div class="chart-header">
+        <div>
+          <h2>Kumulativni bodovi konstruktora po utrkama</h2>
+          
+        </div>
+
+        <div class="round-control">
+          <label>
+            <span class="round-label" id="constructorRoundLabel">Utrka: sve</span>
+            <input id="constructorRoundSlider" type="range" min="1" max="1" value="1" />
+          </label>
+          <button id="constructorPlayBtn" class="secondary">▶ Animacija</button>
+        </div>
+      </div>
+
+      <div class="chart-layout">
+        <svg id="constructorsChart"></svg>
+        <div class="legend" id="constructorsLegend"></div>
+      </div>
+
+      <section class="standings-panel">
+        <h2>Konstruktori</h2>
+        <div class="standings-grid">
+          <div class="podium" id="constructorsPodium"></div>
+          <div class="standings-list" id="constructorsList"></div>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      Podaci: FastF1 <span>|</span> Vizualizacija: D3.js
+    </footer>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    const svg = d3.select("#chart");
+    const tooltip = d3.select("#tooltip");
+    const legend = d3.select("#legend");
+    const podium = d3.select("#podium");
+    const standingsList = d3.select("#standingsList");
+    const constructorsList = d3.select("#constructorsList");
+    const constructorsChart = d3.select("#constructorsChart");
+    const constructorsLegend = d3.select("#constructorsLegend");
+    const constructorsPodium = d3.select("#constructorsPodium");
+
+    const yearSelect = document.getElementById("yearSelect");
+    const viewSelect = document.getElementById("viewSelect");
+    const sortSelect = document.getElementById("sortSelect");
+    const teamFilterSelect = document.getElementById("teamFilterSelect");
+    const loadBtn = document.getElementById("loadBtn");
+    const statusEl = document.getElementById("status");
+    const roundSlider = document.getElementById("roundSlider");
+    const roundLabel = document.getElementById("roundLabel");
+    const playBtn = document.getElementById("playBtn");
+    const constructorRoundSlider = document.getElementById("constructorRoundSlider");
+    const constructorRoundLabel = document.getElementById("constructorRoundLabel");
+    const constructorPlayBtn = document.getElementById("constructorPlayBtn");
+    const standingsTitle = document.getElementById("standingsTitle");
+
+    const color = d3.scaleOrdinal([
+      "#e10600", "#ffffff", "#00d2be", "#ff8700", "#1e41ff",
+      "#0090ff", "#006f62", "#b6babd", "#52e252", "#c8a2ff",
+      "#ff4bd8", "#8f8f8f", "#ffd12e", "#00a3ff", "#b6ff00"
+    ]);
+
+    const TEAM_COLORS = {
+      "McLaren": ["#ff8000", "#ff9a33", "#cc6600", "#ffb366"],
+      "Ferrari": ["#dc0000", "#ff3333", "#a30000", "#ff6666"],
+      "Mercedes": ["#00d2be", "#33e0cf", "#00998c", "#66fff0"],
+      "Red Bull Racing": ["#1e41ff", "#4d6aff", "#1530c7", "#7f94ff"],
+      "Williams": ["#005aff", "#337cff", "#003fb3", "#669dff"],
+      "Aston Martin": ["#006f62", "#1f8f80", "#004d44", "#49b3a6"],
+      "Alpine": ["#ff87bc", "#ff5ca8", "#d6458a", "#ffb3d9"],
+      "RB": ["#4f7cff", "#6d94ff", "#2f5be0", "#9cb6ff"],
+      "Racing Bulls": ["#4f7cff", "#6d94ff", "#2f5be0", "#9cb6ff"],
+      "Kick Sauber": ["#52e252", "#75ee75", "#2dbd2d", "#a3f7a3"],
+      "Sauber": ["#52e252", "#75ee75", "#2dbd2d", "#a3f7a3"],
+      "Alfa Romeo": ["#900000", "#b22222", "#660000", "#d94a4a"],
+      "Alfa Romeo Racing": ["#900000", "#b22222", "#660000", "#d94a4a"],
+      "AlphaTauri": ["#2b4562", "#4a6480", "#1a2d44", "#7389a3"],
+      "Toro Rosso": ["#244cff", "#4f72ff", "#1735b8", "#7f97ff"],
+      "Renault": ["#ffd800", "#ffe033", "#c7a800", "#ffea66"],
+      "Racing Point": ["#f596c8", "#f8add5", "#d96ea9", "#ffd1e8"],
+      "Haas F1 Team": ["#b6babd", "#c9cdcf", "#8a8e91", "#e3e5e7"],
+      "Manor Marussia": ["#ff4b4b", "#ff6f6f", "#b22222", "#ff9999"]
+    };
+
+    let driverColorMap = {};
+
+    function buildDriverColors(series) {
+      const groupedByTeam = d3.group(series, d => d.team);
+      const map = {};
+
+      groupedByTeam.forEach((drivers, team) => {
+        const palette = TEAM_COLORS[team] || ["#ffffff", "#999999", "#cccccc", "#666666"];
+
+        drivers
+          .slice()
+          .sort((a, b) => d3.descending(a.finalPoints, b.finalPoints))
+          .forEach((driver, index) => {
+            map[driver.driver] = palette[index % palette.length];
+          });
+      });
+
+      return map;
+    }
+
+    function driverColor(driver) {
+      return driverColorMap[driver] || color(driver);
+    }
+
+    let currentData = null;
+    let selectedDrivers = new Set();
+    let selectedConstructors = new Set();
+    let highlightedDriver = null;
+    let highlightedConstructor = null;
+    let currentRound = null;
+    let animationTimer = null;
+    let isPlaying = false;
+
+    function setStatus(message) {
+      statusEl.innerHTML = message;
+    }
+
+    function cleanRaceName(name) {
+      return String(name || "")
+        .replace(" Grand Prix", "")
+        .replace("GP", "");
+    }
+
+    function driverImage(driverCode) {
+      const map = {
+        NOR: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/norris.png",
+        PIA: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/piastri.png",
+        VER: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/verstappen.png",
+        PER: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/perez.png",
+        BOT: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/bottas.png",
+        RUS: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/russell.png",
+        LEC: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/leclerc.png",
+        HAM: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/hamilton.png",
+        ANT: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/antonelli.png",
+        ALB: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/albon.png",
+        SAI: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/sainz.png",
+        HAD: "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/hadjar.png"
+      };
+
+      return map[driverCode] || "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2025Drivers/fallback.png";
+    }
+
+    function sortSeries(series) {
+      const sort = sortSelect.value;
+      const copy = [...series];
+
+      if (sort === "pointsAsc") return copy.sort((a, b) => d3.ascending(a.finalPoints, b.finalPoints));
+      if (sort === "nameAsc") return copy.sort((a, b) => d3.ascending(a.name, b.name));
+      if (sort === "teamAsc") return copy.sort((a, b) => d3.ascending(a.team, b.team));
+      return copy.sort((a, b) => d3.descending(a.finalPoints, b.finalPoints));
+    }
+
+    function populateTeamFilter(data) {
+      const teams = [...new Set(data.series.map(d => d.team))]
+        .sort((a, b) => a.localeCompare(b));
+
+      const previousValue = teamFilterSelect.value;
+
+      teamFilterSelect.innerHTML = `
+        <option value="all">Svi konstruktori</option>
+        <option value="selected">Odabrani konstruktori</option>
+        ${teams.map(team => `<option value="${team}">${team}</option>`).join("")}
+      `;
+
+      if ([...teamFilterSelect.options].some(option => option.value === previousValue)) {
+        teamFilterSelect.value = previousValue;
+      }
+    }
+
+    function getVisibleSeries(data) {
+      const view = viewSelect.value;
+      const sortedByPoints = [...data.series].sort((a, b) => d3.descending(a.finalPoints, b.finalPoints));
+      let filteredSeries = [...data.series];
+
+      if (teamFilterSelect.value !== "all" && teamFilterSelect.value !== "selected") {
+        filteredSeries = filteredSeries.filter(d => d.team === teamFilterSelect.value);
+      }
+
+      const sorted = sortSeries(filteredSeries);
+
+      if (view === "champion") return sortedByPoints.filter(d => d.isChampion).length ? sortedByPoints.filter(d => d.isChampion) : [sortedByPoints[0]];
+      if (view === "top5") return sortSeries(sortedByPoints.slice(0, 5));
+      if (view === "top10") return sortSeries(sortedByPoints.slice(0, 10));
+      if (view === "selected") return sorted.filter(d => selectedDrivers.has(d.driver));
+      return sorted;
+    }
+
+    function valuesUntilRound(series) {
+      const visibleRound = currentRound || (currentData?.races?.length || 1);
+      return series.map(s => ({
+        ...s,
+        values: s.values.filter(v => Number(v.round) <= visibleRound),
+        visibleTotal: s.values.find(v => Number(v.round) === visibleRound)?.total ?? s.finalPoints
+      }));
+    }
+
+    async function loadData() {
+      const year = yearSelect.value;
+      stopAnimation();
+      setStatus(`Učitavam data/points_${year}.json i data/constructors_${year}.json...`);
+
+      try {
+        const pointsData = await d3.json(`data/points_${year}.json`);
+        const constructorsData = await d3.json(`data/constructors_${year}.json`);
+
+        currentData = {
+          ...pointsData,
+          constructors: constructorsData.constructors || []
+        };
+
+        driverColorMap = buildDriverColors(currentData.series);
+
+        if (!currentData || !currentData.series || !currentData.races) {
+          throw new Error("JSON nema očekivanu strukturu: races i series.");
+        }
+
+        selectedDrivers.clear();
+        selectedConstructors.clear();
+        highlightedDriver = null;
+        highlightedConstructor = null;
+        currentRound = currentData.races.length;
+        roundSlider.min = 1;
+        roundSlider.max = currentData.races.length;
+        roundSlider.value = currentRound;
+        constructorRoundSlider.min = 1;
+        constructorRoundSlider.max = currentData.races.length;
+        constructorRoundSlider.value = currentRound;
+        updateRoundLabel();
+        populateTeamFilter(currentData);
+        render(currentData);
+      } catch (error) {
+        console.error(error);
+        setStatus(`Greška: ne mogu učitati <strong>data/points_${year}.json</strong>. Provjeri postoji li file i pokrećeš li projekt preko Live Servera.`);
+      }
+    }
+
+    function updateRoundLabel() {
+      if (!currentData) return;
+      const race = currentData.races.find(d => Number(d.round) === Number(currentRound));
+      const label = race ? `Utrka ${currentRound}: ${cleanRaceName(race.race)}` : "Utrka: sve";
+      roundLabel.textContent = label;
+      constructorRoundLabel.textContent = label;
+    }
+
+    function render(data) {
+      if (!data) return;
+
+      const visibleSeries = valuesUntilRound(getVisibleSeries(data));
+      const races = data.races.filter(d => Number(d.round) <= Number(currentRound));
+
+      if (!visibleSeries.length || !races.length) {
+        svg.selectAll("*").remove();
+        legend.selectAll("*").remove();
+        podium.selectAll("*").remove();
+        standingsList.selectAll("*").remove();
+        standingsTitle.textContent = "Nema odabranih vozača";
+        setStatus("Nema podataka za trenutni odabir. Klikni vozače u legendi ili promijeni prikaz.");
+        return;
+      }
+
+      const width = svg.node().clientWidth;
+      const height = svg.node().clientHeight;
+      const margin = { top: 18, right: 12, bottom: 88, left: 76 };
+      const innerWidth = width - margin.left - margin.right;
+      const innerHeight = height - margin.top - margin.bottom;
+
+      const root = svg.selectAll("g.chart-root")
+        .data([null])
+        .join("g")
+        .attr("class", "chart-root")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+      const x = d3.scaleLinear()
+        .domain(d3.extent(data.races, d => Number(d.round)))
+        .range([0, innerWidth]);
+
+      const yMax = d3.max(visibleSeries, s => d3.max(s.values, d => Number(d.total) || 0)) || 1;
+      const y = d3.scaleLinear()
+        .domain([0, yMax])
+        .nice()
+        .range([innerHeight, 0]);
+
+      const xAxis = d3.axisBottom(x)
+        .tickValues(data.races.map(d => Number(d.round)))
+        .tickFormat(round => {
+          const race = data.races.find(d => Number(d.round) === Number(round));
+          return race ? cleanRaceName(race.race) : round;
+        });
+
+      root.selectAll("g.grid")
+        .data([null])
+        .join("g")
+        .attr("class", "grid")
+        .transition()
+        .duration(500)
+        .call(d3.axisLeft(y).tickSize(-innerWidth).tickFormat(""));
+
+      root.selectAll("g.x-axis")
+        .data([null])
+        .join("g")
+        .attr("class", "axis x-axis")
+        .attr("transform", `translate(0,${innerHeight})`)
+        .transition()
+        .duration(500)
+        .call(xAxis);
+
+      root.select("g.x-axis")
+        .selectAll("text")
+        .attr("transform", "rotate(-35)")
+        .style("text-anchor", "end");
+
+      root.selectAll("g.y-axis")
+        .data([null])
+        .join("g")
+        .attr("class", "axis y-axis")
+        .transition()
+        .duration(500)
+        .call(d3.axisLeft(y));
+
+      root.selectAll("text.x-label")
+        .data([null])
+        .join("text")
+        .attr("class", "axis-label x-label")
+        .attr("x", innerWidth / 2)
+        .attr("y", innerHeight + 68)
+        .attr("text-anchor", "middle")
+        .text("UTRKE");
+
+      root.selectAll("text.y-label")
+        .data([null])
+        .join("text")
+        .attr("class", "axis-label y-label")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -innerHeight / 2)
+        .attr("y", -55)
+        .attr("text-anchor", "middle")
+        .text("BODOVI");
+
+      const line = d3.line()
+        .defined(d => d.total !== null && d.total !== undefined)
+        .x(d => x(Number(d.round)))
+        .y(d => y(Number(d.total) || 0));
+
+      root.selectAll("path.driver-line")
+        .data(visibleSeries, d => d.driver)
+        .join(
+          enter => enter.append("path")
+            .attr("class", "driver-line")
+            .attr("stroke", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .attr("d", d => line(d.values))
+            .attr("opacity", 0)
+            .call(enter => enter.transition().duration(650).attr("opacity", 1)),
+          update => update.call(update => update.transition()
+            .duration(650)
+            .attr("stroke", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .attr("d", d => line(d.values))),
+          exit => exit.call(exit => exit.transition().duration(350).attr("opacity", 0).remove())
+        )
+        .classed("dimmed", d => highlightedDriver && d.driver !== highlightedDriver)
+        .classed("highlighted", d => highlightedDriver && d.driver === highlightedDriver);
+
+      const points = visibleSeries.flatMap(s => s.values.map(v => ({
+        ...v,
+        driver: s.driver,
+        name: s.name,
+        team: s.team,
+        finalPoints: s.finalPoints,
+        isChampion: s.isChampion
+      })));
+
+      root.selectAll("circle.dot")
+        .data(points, d => `${d.driver}-${d.round}`)
+        .join(
+          enter => enter.append("circle")
+            .attr("class", "dot")
+            .attr("cx", d => x(Number(d.round)))
+            .attr("cy", d => y(Number(d.total) || 0))
+            .attr("r", 0)
+            .attr("fill", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .call(enter => enter.transition().duration(450).attr("r", d => d.isChampion ? 5.4 : 4.1)),
+          update => update.call(update => update.transition()
+            .duration(650)
+            .attr("cx", d => x(Number(d.round)))
+            .attr("cy", d => y(Number(d.total) || 0))
+            .attr("fill", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .attr("r", d => d.isChampion ? 5.4 : 4.1)),
+          exit => exit.call(exit => exit.transition().duration(250).attr("r", 0).remove())
+        )
+        .style("opacity", d => highlightedDriver && d.driver !== highlightedDriver ? 0.1 : 1)
+        .on("mouseenter", (_, d) => {
+          highlightedDriver = d.driver;
+          applyHighlight();
+        })
+        .on("mousemove", (event, d) => {
+          tooltip
+            .style("opacity", 1)
+            .style("left", `${event.clientX + 16}px`)
+            .style("top", `${event.clientY + 16}px`)
+            .html(`
+              <strong>${d.name}</strong><br>
+              Tim: ${d.team}<br>
+              Utrka: ${d.race}<br>
+              Bodovi u utrci: ${d.points}<br>
+              Ukupno: ${d.total}
+            `);
+        })
+        .on("mouseleave", () => {
+          highlightedDriver = null;
+          tooltip.style("opacity", 0);
+          applyHighlight();
+        })
+        .on("click", (_, d) => toggleDriver(d.driver));
+
+      renderLegend(visibleSeries.length ? visibleSeries : sortSeries(data.series));
+      renderStandings(valuesUntilRound([...data.series].sort((a, b) => d3.descending(a.finalPoints, b.finalPoints))));
+      renderConstructors(data.constructors);
+
+      const leader = [...data.series]
+        .map(s => ({ ...s, visibleTotal: s.values.find(v => Number(v.round) === Number(currentRound))?.total ?? 0 }))
+        .sort((a, b) => d3.descending(a.visibleTotal, b.visibleTotal))[0];
+
+      setStatus(`Prikazana sezona ${data.year}. Trenutno vodeći: <strong>${leader.name}</strong> s <strong>${leader.visibleTotal}</strong> bodova.`);
+    }
+
+    function renderLegend(seriesForLegend) {
+      const all = getVisibleSeries(currentData).length ? getVisibleSeries(currentData) : sortSeries(currentData.series);
+
+      legend.selectAll("div.legend-item")
+        .data(all, d => d.driver)
+        .join(
+          enter => enter.append("div")
+            .attr("class", "legend-item")
+            .style("--color", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .style("opacity", 0)
+            .html(d => `<span class="swatch"></span><span>${d.driver}</span>`)
+            .call(enter => enter.transition().duration(350).style("opacity", 1)),
+          update => update
+            .style("--color", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .html(d => `<span class="swatch"></span><span>${d.driver}</span>`),
+          exit => exit.call(exit => exit.transition().duration(250).style("opacity", 0).remove())
+        )
+        .classed("selected", d => selectedDrivers.has(d.driver))
+        .classed("dimmed", d => selectedDrivers.size && !selectedDrivers.has(d.driver))
+        .on("mouseenter", (_, d) => {
+          highlightedDriver = d.driver;
+          applyHighlight();
+        })
+        .on("mouseleave", () => {
+          highlightedDriver = null;
+          applyHighlight();
+        })
+        .on("click", (_, d) => toggleDriver(d.driver));
+    }
+
+    function renderStandings(allSeries) {
+      const sorted = [...allSeries].sort((a, b) => d3.descending(a.visibleTotal, b.visibleTotal));
+      const top3 = sorted.slice(0, 3);
+      const rest = sorted.slice(3, 20);
+
+      standingsTitle.textContent = viewSelect.value === "selected" ? "Odabrani vozači" : "Svi vozači";
+
+      podium.selectAll("div.podium-card")
+        .data(top3, d => d.driver)
+        .join(
+          enter => enter.append("div")
+            .attr("class", (_, i) => `podium-card place-${i + 1}`)
+            .style("opacity", 0)
+            .html((d, i) => podiumHTML(d, i + 1))
+            .call(enter => enter.transition().duration(450).style("opacity", 1)),
+          update => update
+            .attr("class", (_, i) => `podium-card place-${i + 1}`)
+            .html((d, i) => podiumHTML(d, i + 1)),
+          exit => exit.call(exit => exit.transition().duration(250).style("opacity", 0).remove())
+        )
+        .on("mouseenter", (_, d) => {
+          highlightedDriver = d.driver;
+          applyHighlight();
+        })
+        .on("mouseleave", () => {
+          highlightedDriver = null;
+          applyHighlight();
+        })
+        .on("click", (_, d) => toggleDriver(d.driver));
+
+      standingsList.selectAll("div.standing-row")
+        .data(rest, d => d.driver)
+        .join(
+          enter => enter.append("div")
+            .attr("class", "standing-row")
+            .style("opacity", 0)
+            .html((d, i) => standingHTML(d, i + 4))
+            .call(enter => enter.transition().duration(350).style("opacity", 1)),
+          update => update.html((d, i) => standingHTML(d, i + 4)),
+          exit => exit.call(exit => exit.transition().duration(220).style("opacity", 0).remove())
+        )
+        .on("mouseenter", (_, d) => {
+          highlightedDriver = d.driver;
+          applyHighlight();
+        })
+        .on("mouseleave", () => {
+          highlightedDriver = null;
+          applyHighlight();
+        })
+        .on("click", (_, d) => toggleDriver(d.driver));
+    }
+
+    function podiumHTML(d, rank) {
+      return `
+        <div class="podium-rank">${rank}</div>
+        <div class="podium-photo"><img src="${driverImage(d.driver)}" alt="${d.name}" onerror="this.style.display='none'"></div>
+        <div class="podium-info">
+          <strong>${d.name}</strong>
+          <span>${d.visibleTotal} bodova</span>
+        </div>
+      `;
+    }
+
+    function getConstructorColor(team) {
+      const palette = TEAM_COLORS[team];
+
+      if (palette && palette.length) {
+        return palette[0];
+      }
+
+      return "#e10600";
+    }
+
+    function constructorLogo(team) {
+      const logos = {
+        "McLaren": "https://media.formula1.com/content/dam/fom-website/teams/2025/mclaren-logo.png",
+        "Mercedes": "https://media.formula1.com/content/dam/fom-website/teams/2025/mercedes-logo.png",
+        "Red Bull Racing": "https://media.formula1.com/content/dam/fom-website/teams/2025/red-bull-racing-logo.png",
+        "Ferrari": "https://media.formula1.com/content/dam/fom-website/teams/2025/ferrari-logo.png",
+        "Williams": "https://media.formula1.com/content/dam/fom-website/teams/2025/williams-logo.png",
+        "Haas F1 Team": "https://media.formula1.com/content/dam/fom-website/teams/2025/haas-logo.png",
+        "Racing Bulls": "https://media.formula1.com/content/dam/fom-website/teams/2025/racing-bulls-logo.png",
+        "RB": "https://media.formula1.com/content/dam/fom-website/teams/2025/racing-bulls-logo.png",
+        "Aston Martin": "https://media.formula1.com/content/dam/fom-website/teams/2025/aston-martin-logo.png",
+        "Alpine": "https://media.formula1.com/content/dam/fom-website/teams/2025/alpine-logo.png",
+        "Kick Sauber": "https://media.formula1.com/content/dam/fom-website/teams/2025/kick-sauber-logo.png",
+        "Sauber": "https://media.formula1.com/content/dam/fom-website/teams/2025/kick-sauber-logo.png"
+      };
+
+      return logos[team] || "";
+    }
+
+    function getVisibleConstructors(series) {
+      let visible = [...series];
+
+      if (teamFilterSelect.value === "selected") {
+        visible = visible.filter(d => selectedConstructors.has(d.team));
+      } else if (teamFilterSelect.value !== "all") {
+        visible = visible.filter(d => d.team === teamFilterSelect.value);
+      }
+
+      if (sortSelect.value === "pointsAsc") {
+        visible.sort((a, b) => d3.ascending(a.finalPoints ?? a.points ?? 0, b.finalPoints ?? b.points ?? 0));
+      } else if (sortSelect.value === "nameAsc") {
+        visible.sort((a, b) => d3.ascending(a.team, b.team));
+      } else {
+        visible.sort((a, b) => d3.descending(a.finalPoints ?? a.points ?? 0, b.finalPoints ?? b.points ?? 0));
+      }
+
+      return visible;
+    }
+
+    function sortConstructorsForDisplay(series) {
+      const sorted = [...series];
+
+      if (sortSelect.value === "pointsAsc") {
+        return sorted.sort((a, b) => d3.ascending(a.visibleTotal ?? 0, b.visibleTotal ?? 0));
+      }
+
+      if (sortSelect.value === "nameAsc" || sortSelect.value === "teamAsc") {
+        return sorted.sort((a, b) => d3.ascending(a.team, b.team));
+      }
+
+      return sorted.sort((a, b) => d3.descending(a.visibleTotal ?? 0, b.visibleTotal ?? 0));
+    }
+
+    function renderConstructors(series) {
+      const constructorChartSeries = sortConstructorsForDisplay(
+        getVisibleConstructors(series).map(team => ({
+          ...team,
+          values: team.values.filter(v => Number(v.round) <= Number(currentRound)),
+          visibleTotal: team.values.find(v => Number(v.round) === Number(currentRound))?.total ?? team.finalPoints ?? team.points ?? 0
+        }))
+      );
+
+      const constructorStandingSeries = [...series]
+        .map(team => ({
+          ...team,
+          values: team.values.filter(v => Number(v.round) <= Number(currentRound)),
+          visibleTotal: team.values.find(v => Number(v.round) === Number(currentRound))?.total ?? team.finalPoints ?? team.points ?? 0
+        }))
+        .sort((a, b) => d3.descending(a.visibleTotal, b.visibleTotal));
+
+      renderConstructorsChart(constructorChartSeries);
+      renderConstructorsLegend(constructorChartSeries);
+      renderConstructorsStandings(constructorStandingSeries);
+    }
+
+    function renderConstructorsChart(series) {
+      const width = constructorsChart.node().clientWidth;
+      const height = constructorsChart.node().clientHeight;
+      const margin = { top: 18, right: 12, bottom: 88, left: 76 };
+      const innerWidth = width - margin.left - margin.right;
+      const innerHeight = height - margin.top - margin.bottom;
+
+      const root = constructorsChart.selectAll("g.chart-root")
+        .data([null])
+        .join("g")
+        .attr("class", "chart-root")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+      const x = d3.scaleLinear()
+        .domain(d3.extent(currentData.races, d => Number(d.round)))
+        .range([0, innerWidth]);
+
+      const y = d3.scaleLinear()
+        .domain([0, d3.max(series, s => d3.max(s.values, d => Number(d.total) || 0)) || 1])
+        .nice()
+        .range([innerHeight, 0]);
+
+      root.selectAll("g.grid")
+        .data([null])
+        .join("g")
+        .attr("class", "grid")
+        .transition()
+        .duration(500)
+        .call(d3.axisLeft(y).tickSize(-innerWidth).tickFormat(""));
+
+      root.selectAll("g.x-axis")
+        .data([null])
+        .join("g")
+        .attr("class", "axis x-axis")
+        .attr("transform", `translate(0,${innerHeight})`)
+        .transition()
+        .duration(500)
+        .call(
+          d3.axisBottom(x)
+            .tickValues(currentData.races.map(d => Number(d.round)))
+            .tickFormat(round => {
+              const race = currentData.races.find(d => Number(d.round) === Number(round));
+              return race ? cleanRaceName(race.race) : round;
+            })
+        );
+
+      root.select("g.x-axis")
+        .selectAll("text")
+        .attr("transform", "rotate(-35)")
+        .style("text-anchor", "end");
+
+      root.selectAll("g.y-axis")
+        .data([null])
+        .join("g")
+        .attr("class", "axis y-axis")
+        .transition()
+        .duration(500)
+        .call(d3.axisLeft(y));
+
+      root.selectAll("text.x-label")
+        .data([null])
+        .join("text")
+        .attr("class", "axis-label x-label")
+        .attr("x", innerWidth / 2)
+        .attr("y", innerHeight + 68)
+        .attr("text-anchor", "middle")
+        .text("UTRKE");
+
+      root.selectAll("text.y-label")
+        .data([null])
+        .join("text")
+        .attr("class", "axis-label y-label")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -innerHeight / 2)
+        .attr("y", -55)
+        .attr("text-anchor", "middle")
+        .text("BODOVI");
+
+      const line = d3.line()
+        .x(d => x(Number(d.round)))
+        .y(d => y(Number(d.total) || 0));
+
+      root.selectAll("path.constructor-line")
+        .data(series, d => d.team)
+        .join(
+          enter => enter.append("path")
+            .attr("class", "driver-line constructor-line")
+            .attr("stroke", d => getConstructorColor(d.team))
+            .attr("d", d => line(d.values))
+            .attr("opacity", 0)
+            .call(enter => enter.transition().duration(650).attr("opacity", 1)),
+          update => update.call(update => update.transition()
+            .duration(650)
+            .attr("stroke", d => getConstructorColor(d.team))
+            .attr("d", d => line(d.values))),
+          exit => exit.call(exit => exit.transition().duration(350).attr("opacity", 0).remove())
+        )
+        .classed("dimmed", d => highlightedConstructor && d.team !== highlightedConstructor)
+        .classed("highlighted", d => highlightedConstructor && d.team === highlightedConstructor)
+        .on("mouseenter", (_, d) => {
+          highlightedConstructor = d.team;
+          applyConstructorHighlight();
+        })
+        .on("mouseleave", () => {
+          highlightedConstructor = null;
+          applyConstructorHighlight();
+        })
+        .on("click", (_, d) => toggleConstructor(d.team));
+
+      const points = series.flatMap(s => s.values.map(v => ({ ...v, team: s.team })));
+
+      root.selectAll("circle.constructor-dot")
+        .data(points, d => `${d.team}-${d.round}`)
+        .join(
+          enter => enter.append("circle")
+            .attr("class", "dot constructor-dot")
+            .attr("cx", d => x(Number(d.round)))
+            .attr("cy", d => y(Number(d.total) || 0))
+            .attr("r", 0)
+            .attr("fill", d => getConstructorColor(d.team))
+            .call(enter => enter.transition().duration(450).attr("r", 4.3)),
+          update => update.call(update => update.transition()
+            .duration(650)
+            .attr("cx", d => x(Number(d.round)))
+            .attr("cy", d => y(Number(d.total) || 0))
+            .attr("fill", d => getConstructorColor(d.team))
+            .attr("r", 4.3)),
+          exit => exit.call(exit => exit.transition().duration(250).attr("r", 0).remove())
+        )
+        .style("opacity", d => highlightedConstructor && d.team !== highlightedConstructor ? 0.1 : 1)
+        .on("mouseenter", (_, d) => {
+          highlightedConstructor = d.team;
+          applyConstructorHighlight();
+        })
+        .on("mousemove", (event, d) => {
+          tooltip
+            .style("opacity", 1)
+            .style("left", `${event.clientX + 16}px`)
+            .style("top", `${event.clientY + 16}px`)
+            .html(`
+              <strong>${d.team}</strong><br>
+              Utrka: ${d.race}<br>
+              Bodovi u utrci: ${d.points}<br>
+              Ukupno: ${d.total}
+            `);
+        })
+        .on("mouseleave", () => {
+          highlightedConstructor = null;
+          tooltip.style("opacity", 0);
+          applyConstructorHighlight();
+        })
+        .on("click", (_, d) => toggleConstructor(d.team));
+    }
+
+    function renderConstructorsLegend(series) {
+      constructorsLegend.selectAll("div.legend-item")
+        .data(series, d => d.team)
+        .join(
+          enter => enter.append("div")
+            .attr("class", "legend-item")
+            .style("--color", d => getConstructorColor(d.team))
+            .style("opacity", 0)
+            .html(d => `<span class="swatch"></span><span>${d.team} ${Math.round(d.visibleTotal)}</span>`)
+            .call(enter => enter.transition().duration(350).style("opacity", 1)),
+          update => update
+            .style("--color", d => getConstructorColor(d.team))
+            .html(d => `<span class="swatch"></span><span>${d.team} ${Math.round(d.visibleTotal)}</span>`),
+          exit => exit.call(exit => exit.transition().duration(250).style("opacity", 0).remove())
+        )
+        .classed("selected", d => selectedConstructors.has(d.team))
+        .classed("dimmed", d => selectedConstructors.size && !selectedConstructors.has(d.team))
+        .on("mouseenter", (_, d) => {
+          highlightedConstructor = d.team;
+          applyConstructorHighlight();
+        })
+        .on("mouseleave", () => {
+          highlightedConstructor = null;
+          applyConstructorHighlight();
+        })
+        .on("click", (_, d) => toggleConstructor(d.team));
+    }
+
+    function renderConstructorsStandings(series) {
+      const top3 = series.slice(0, 3);
+      const rest = series.slice(3);
+
+      constructorsPodium.selectAll("div.podium-card")
+        .data(top3, d => d.team)
+        .join(
+          enter => enter.append("div")
+            .attr("class", (_, i) => `podium-card place-${i + 1}`)
+            .style("opacity", 0)
+            .html((d, i) => constructorPodiumHTML(d, i + 1))
+            .call(enter => enter.transition().duration(450).style("opacity", 1)),
+          update => update
+            .attr("class", (_, i) => `podium-card place-${i + 1}`)
+            .html((d, i) => constructorPodiumHTML(d, i + 1)),
+          exit => exit.call(exit => exit.transition().duration(250).style("opacity", 0).remove())
+        )
+        .on("mouseenter", (_, d) => {
+          highlightedConstructor = d.team;
+          applyConstructorHighlight();
+        })
+        .on("mouseleave", () => {
+          highlightedConstructor = null;
+          applyConstructorHighlight();
+        })
+        .on("click", (_, d) => toggleConstructor(d.team));
+
+      constructorsList.selectAll("div.standing-row")
+        .data(rest, d => d.team)
+        .join(
+          enter => enter.append("div")
+            .attr("class", "standing-row")
+            .style("opacity", 0)
+            .html((d, i) => constructorHTML(d, i + 4))
+            .call(enter => enter.transition().duration(400).style("opacity", 1)),
+          update => update.html((d, i) => constructorHTML(d, i + 4)),
+          exit => exit.call(exit => exit.transition().duration(200).style("opacity", 0).remove())
+        )
+        .on("mouseenter", (_, d) => {
+          highlightedConstructor = d.team;
+          applyConstructorHighlight();
+        })
+        .on("mouseleave", () => {
+          highlightedConstructor = null;
+          applyConstructorHighlight();
+        })
+        .on("click", (_, d) => toggleConstructor(d.team));
+    }
+
+    function constructorPodiumHTML(d, rank) {
+      const logo = constructorLogo(d.team);
+
+      return `
+        <div class="podium-rank">${rank}</div>
+        <div class="podium-photo constructor-logo-wrap">
+          ${logo ? `<img class="constructor-logo" src="${logo}" alt="${d.team}" onerror="this.style.display='none'">` : ""}
+        </div>
+        <div class="podium-info">
+          <strong>${d.team}</strong>
+          <span>${Math.round(d.visibleTotal)} bodova</span>
+        </div>
+      `;
+    }
+
+    function constructorHTML(d, rank) {
+      const c = getConstructorColor(d.team);
+      return `
+        <span class="standing-stripe" style="background:${c}"></span>
+        <span class="standing-rank">${rank}</span>
+        <span class="standing-name">${d.team}</span>
+        <span class="standing-points">${Math.round(d.visibleTotal)}</span>
+      `;
+    }
+
+    function standingHTML(d, rank) {
+      const c = d.isChampion ? "#f4c542" : driverColor(d.driver);
+      return `
+        <span class="standing-stripe" style="--color:${c}; background:${c}"></span>
+        <span class="standing-rank">${rank}</span>
+        <span class="standing-name">${d.name}</span>
+        <span class="standing-points">${d.visibleTotal}</span>
+      `;
+    }
+
+    function toggleConstructor(team) {
+      if (selectedConstructors.has(team)) selectedConstructors.delete(team);
+      else selectedConstructors.add(team);
+
+      teamFilterSelect.value = selectedConstructors.size > 0 ? "selected" : "all";
+
+      render(currentData);
+    }
+
+    function applyConstructorHighlight() {
+      constructorsChart.selectAll(".constructor-line")
+        .classed("dimmed", d => highlightedConstructor && d.team !== highlightedConstructor)
+        .classed("highlighted", d => highlightedConstructor && d.team === highlightedConstructor);
+
+      constructorsChart.selectAll(".constructor-dot")
+        .style("opacity", d => highlightedConstructor && d.team !== highlightedConstructor ? 0.1 : 1);
+    }
+
+    function toggleDriver(driver) {
+      if (selectedDrivers.has(driver)) selectedDrivers.delete(driver);
+      else selectedDrivers.add(driver);
+
+      if (selectedDrivers.size > 0) viewSelect.value = "selected";
+      else viewSelect.value = "all";
+
+      render(currentData);
+    }
+
+    function applyHighlight() {
+      svg.selectAll(".driver-line:not(.constructor-line)")
+        .classed("dimmed", d => highlightedDriver && d.driver !== highlightedDriver)
+        .classed("highlighted", d => highlightedDriver && d.driver === highlightedDriver);
+
+      svg.selectAll(".dot:not(.constructor-dot)")
+        .style("opacity", d => highlightedDriver && d.driver !== highlightedDriver ? 0.1 : 1);
+    }
+
+    function stopAnimation() {
+      clearInterval(animationTimer);
+      isPlaying = false;
+      playBtn.textContent = "▶ Animacija";
+      constructorPlayBtn.textContent = "▶ Animacija";
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (!currentData) return;
+
+      if (isPlaying) {
+        stopAnimation();
+        return;
+      }
+
+      isPlaying = true;
+      playBtn.textContent = "❚❚ Pauza";
+
+      let round = 1;
+      currentRound = round;
+      roundSlider.value = currentRound;
+      constructorRoundSlider.value = currentRound;
+      updateRoundLabel();
+      render(currentData);
+
+      animationTimer = setInterval(() => {
+        round += 1;
+        currentRound = round;
+        roundSlider.value = currentRound;
+      constructorRoundSlider.value = currentRound;
+      updateRoundLabel();
+      render(currentData);
+
+        if (round >= currentData.races.length) {
+          stopAnimation();
+        }
+      }, 780);
+    });
+
+    roundSlider.addEventListener("input", e => {
+      stopAnimation();
+      currentRound = Number(e.target.value);
+      constructorRoundSlider.value = currentRound;
+      updateRoundLabel();
+      render(currentData);
+    });
+
+    constructorRoundSlider.addEventListener("input", e => {
+      stopAnimation();
+      currentRound = Number(e.target.value);
+      roundSlider.value = currentRound;
+      updateRoundLabel();
+      render(currentData);
+    });
+
+    constructorPlayBtn.addEventListener("click", () => {
+      playBtn.click();
+    });
+
+    loadBtn.addEventListener("click", loadData);
+    yearSelect.addEventListener("change", loadData);
+    viewSelect.addEventListener("change", () => currentData && render(currentData));
+    sortSelect.addEventListener("change", () => currentData && render(currentData));
+    teamFilterSelect.addEventListener("change", () => {
+      if (teamFilterSelect.value !== "selected") {
+        selectedConstructors.clear();
+      }
+      currentData && render(currentData);
+    });
+    window.addEventListener("resize", () => currentData && render(currentData));
+
+    loadData();
+  </script>
+</body>
+</html>

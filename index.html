@@ -57,7 +57,6 @@
         </select>
       </label>
 
-      <button id="loadBtn">↻ Učitaj graf</button>
     </section>
 
     <div class="status" id="status"></div>
@@ -122,6 +121,16 @@
       </section>
     </section>
 
+    <section class="dashboard-card" style="margin-top:18px;">
+      <div class="chart-header">
+        <div>
+          <h2>Prosječni bodovi konstruktora 2020–2025</h2>
+        </div>
+      </div>
+
+      <svg id="averageConstructorsChart" class="average-chart"></svg>
+    </section>
+
     <footer>
       Podaci: FastF1 <span>|</span> Vizualizacija: D3.js
     </footer>
@@ -139,12 +148,12 @@
     const constructorsChart = d3.select("#constructorsChart");
     const constructorsLegend = d3.select("#constructorsLegend");
     const constructorsPodium = d3.select("#constructorsPodium");
+    const averageConstructorsChart = d3.select("#averageConstructorsChart");
 
     const yearSelect = document.getElementById("yearSelect");
     const viewSelect = document.getElementById("viewSelect");
     const sortSelect = document.getElementById("sortSelect");
     const teamFilterSelect = document.getElementById("teamFilterSelect");
-    const loadBtn = document.getElementById("loadBtn");
     const statusEl = document.getElementById("status");
     const roundSlider = document.getElementById("roundSlider");
     const roundLabel = document.getElementById("roundLabel");
@@ -332,6 +341,7 @@
         updateRoundLabel();
         populateTeamFilter(currentData);
         render(currentData);
+        renderAverageConstructorsChart();
       } catch (error) {
         console.error(error);
         setStatus(`Greška: ne mogu učitati <strong>data/points_${year}.json</strong>. Provjeri postoji li file i pokrećeš li projekt preko Live Servera.`);
@@ -450,13 +460,13 @@
         .join(
           enter => enter.append("path")
             .attr("class", "driver-line")
-            .attr("stroke", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .attr("stroke", d => driverColor(d.driver))
             .attr("d", d => line(d.values))
             .attr("opacity", 0)
             .call(enter => enter.transition().duration(650).attr("opacity", 1)),
           update => update.call(update => update.transition()
             .duration(650)
-            .attr("stroke", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .attr("stroke", d => driverColor(d.driver))
             .attr("d", d => line(d.values))),
           exit => exit.call(exit => exit.transition().duration(350).attr("opacity", 0).remove())
         )
@@ -480,13 +490,13 @@
             .attr("cx", d => x(Number(d.round)))
             .attr("cy", d => y(Number(d.total) || 0))
             .attr("r", 0)
-            .attr("fill", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .attr("fill", d => driverColor(d.driver))
             .call(enter => enter.transition().duration(450).attr("r", d => d.isChampion ? 5.4 : 4.1)),
           update => update.call(update => update.transition()
             .duration(650)
             .attr("cx", d => x(Number(d.round)))
             .attr("cy", d => y(Number(d.total) || 0))
-            .attr("fill", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .attr("fill", d => driverColor(d.driver))
             .attr("r", d => d.isChampion ? 5.4 : 4.1)),
           exit => exit.call(exit => exit.transition().duration(250).attr("r", 0).remove())
         )
@@ -534,12 +544,12 @@
         .join(
           enter => enter.append("div")
             .attr("class", "legend-item")
-            .style("--color", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .style("--color", d => driverColor(d.driver))
             .style("opacity", 0)
             .html(d => `<span class="swatch"></span><span>${d.driver}</span>`)
             .call(enter => enter.transition().duration(350).style("opacity", 1)),
           update => update
-            .style("--color", d => d.isChampion ? "#f4c542" : driverColor(d.driver))
+            .style("--color", d => driverColor(d.driver))
             .html(d => `<span class="swatch"></span><span>${d.driver}</span>`),
           exit => exit.call(exit => exit.transition().duration(250).style("opacity", 0).remove())
         )
@@ -559,7 +569,7 @@
     function renderStandings(allSeries) {
       const sorted = [...allSeries].sort((a, b) => d3.descending(a.visibleTotal, b.visibleTotal));
       const top3 = sorted.slice(0, 3);
-      const rest = sorted.slice(3, 20);
+      const rest = sorted.slice(3);
 
       standingsTitle.textContent = viewSelect.value === "selected" ? "Odabrani vozači" : "Svi vozači";
 
@@ -627,6 +637,268 @@
       }
 
       return "#e10600";
+    }
+
+    function normalizeAverageTeam(team) {
+        const map = {
+          "Renault": "Renault/Alpine",
+          "Alpine": "Renault/Alpine",
+
+          "Racing Point": "Racing Point/Aston Martin",
+          "Aston Martin": "Racing Point/Aston Martin",
+
+          "Alfa Romeo": "Alfa Romeo/Kick",
+          "Alfa Romeo Racing": "Alfa Romeo/Kick",
+          "Kick Sauber": "Alfa Romeo/Kick",
+          "Sauber": "Alfa Romeo/Kick",
+
+          "RB": "AlphaTauri/RB",
+          "Racing Bulls": "AlphaTauri/RB",
+          "AlphaTauri": "AlphaTauri/RB"
+        };
+
+        return map[team] || team;
+      }
+
+      function getAverageBarFill(team) {
+        switch (team) {
+          case "Renault/Alpine":
+            return "url(#renault-alpine-gradient)";
+
+          case "Racing Point/Aston Martin":
+            return "url(#racingpoint-astonmartin-gradient)";
+
+          case "Alfa Romeo/Kick":
+            return "url(#alfa-kick-gradient)";
+
+          case "AlphaTauri/RB":
+            return "url(#alphatauri-rb-gradient)";
+
+          default:
+            return getConstructorColor(team);
+        }
+      }
+
+
+    async function renderAverageConstructorsChart() {
+      const chartNode = document.getElementById("averageConstructorsChart");
+
+      if (!chartNode) {
+        console.error("Ne postoji #averageConstructorsChart");
+        return;
+      }
+
+      const width = chartNode.clientWidth || chartNode.parentElement.clientWidth;
+
+      if (!width) {
+        console.error("Average chart nema širinu.");
+        return;
+      }
+
+      const years = [2020, 2021, 2022, 2023, 2024, 2025];
+      const totalsByTeam = {};
+
+      for (const year of years) {
+        const data = await d3.json(`data/constructors_${year}.json`);
+
+        data.constructors.forEach(team => {
+          const normalizedTeam = normalizeAverageTeam(team.team);
+
+          if (!totalsByTeam[normalizedTeam]) {
+            totalsByTeam[normalizedTeam] = {
+              team: normalizedTeam,
+              total: 0,
+              seasons: 0
+            };
+          }
+
+          totalsByTeam[normalizedTeam].total += Number(team.finalPoints || team.points || 0);
+          totalsByTeam[normalizedTeam].seasons += 1;
+        });
+      }
+
+      const data = Object.values(totalsByTeam)
+        .map(d => ({
+          team: d.team,
+          average: d.total / d.seasons
+        }))
+        .sort((a, b) => d3.descending(a.average, b.average));
+
+      const height = 520;
+
+      averageConstructorsChart.attr("height", height);
+
+      const margin = { top: 30, right: 30, bottom: 120, left: 80 };
+      const innerWidth = width - margin.left - margin.right;
+      const innerHeight = height - margin.top - margin.bottom;
+
+      const root = averageConstructorsChart.selectAll("g.average-root")
+        .data([null])
+        .join("g")
+        .attr("class", "average-root")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+      const defs = averageConstructorsChart.selectAll("defs")
+        .data([null])
+        .join("defs");
+
+      const gradients = [
+        {
+          id: "renault-alpine-gradient",
+          colors: ["#ffd800", "#ff87bc"]
+        },
+        {
+          id: "racingpoint-astonmartin-gradient",
+          colors: ["#f596c8", "#006f62"]
+        },
+        {
+          id: "alfa-kick-gradient",
+          colors: ["#900000", "#52e252"]
+        },
+        {
+          id: "alphatauri-rb-gradient",
+          colors: ["#2b4562", "#4f7cff"]
+        }
+      ];
+
+      gradients.forEach(item => {
+        const gradient = defs.selectAll(`#${item.id}`)
+          .data([null])
+          .join("linearGradient")
+          .attr("id", item.id)
+          .attr("x1", "0%")
+          .attr("x2", "100%")
+          .attr("y1", "0%")
+          .attr("y2", "0%");
+
+        gradient.selectAll("stop")
+          .data([
+            { offset: "0%", color: item.colors[0] },
+            { offset: "100%", color: item.colors[1] }
+          ])
+          .join("stop")
+          .attr("offset", d => d.offset)
+          .attr("stop-color", d => d.color);
+      });
+
+      const x = d3.scaleBand()
+        .domain(data.map(d => d.team))
+        .range([0, innerWidth])
+        .padding(0.22);
+
+      const y = d3.scaleLinear()
+        .domain([0, d3.max(data, d => d.average) || 1])
+        .nice()
+        .range([innerHeight, 0]);
+
+      root.selectAll("g.grid")
+        .data([null])
+        .join("g")
+        .attr("class", "grid")
+        .transition()
+        .duration(500)
+        .call(d3.axisLeft(y).tickSize(-innerWidth).tickFormat(""));
+
+      root.selectAll("g.x-axis")
+        .data([null])
+        .join("g")
+        .attr("class", "axis x-axis")
+        .attr("transform", `translate(0,${innerHeight})`)
+        .transition()
+        .duration(500)
+        .call(d3.axisBottom(x));
+
+      root.select("g.x-axis")
+        .selectAll("text")
+        .attr("transform", "rotate(-35)")
+        .style("text-anchor", "end");
+
+      root.selectAll("g.y-axis")
+        .data([null])
+        .join("g")
+        .attr("class", "axis y-axis")
+        .transition()
+        .duration(500)
+        .call(d3.axisLeft(y));
+
+      root.selectAll("rect.average-bar")
+        .data(data, d => d.team)
+        .join(
+          enter => enter.append("rect")
+            .attr("class", "average-bar")
+            .attr("x", d => x(d.team))
+            .attr("y", innerHeight)
+            .attr("width", x.bandwidth())
+            .attr("height", 0)
+            .attr("rx", 6)
+            .attr("fill", d => getAverageBarFill(d.team))
+            .call(enter => enter.transition()
+              .duration(700)
+              .attr("y", d => y(d.average))
+              .attr("height", d => innerHeight - y(d.average))
+            ),
+
+          update => update.call(update => update.transition()
+            .duration(700)
+            .attr("x", d => x(d.team))
+            .attr("y", d => y(d.average))
+            .attr("width", x.bandwidth())
+            .attr("height", d => innerHeight - y(d.average))
+            .attr("fill", d => getAverageBarFill(d.team))
+          ),
+
+          exit => exit.call(exit => exit.transition()
+            .duration(300)
+            .attr("y", innerHeight)
+            .attr("height", 0)
+            .remove()
+          )
+          .on("mouseenter", (_, d) => {
+            highlightAverageConstructor(d.team);
+          })
+          .on("mouseleave", () => {
+            highlightAverageConstructor(null);
+          })
+
+        );
+
+      root.selectAll("text.average-value")
+        .data(data, d => d.team)
+        .join(
+          enter => enter.append("text")
+            .attr("class", "average-value")
+            .attr("x", d => x(d.team) + x.bandwidth() / 2)
+            .attr("y", d => y(d.average) - 8)
+            .attr("text-anchor", "middle")
+            .attr("fill", "#ffffff")
+            .attr("font-weight", 800)
+            .attr("font-size", 12)
+            .style("opacity", 0)
+            .text(d => d.average.toFixed(1))
+            .call(enter => enter.transition()
+              .duration(500)
+              .style("opacity", 1)
+            ),
+
+          update => update.call(update => update.transition()
+            .duration(700)
+            .attr("x", d => x(d.team) + x.bandwidth() / 2)
+            .attr("y", d => y(d.average) - 8)
+            .text(d => d.average.toFixed(1))
+          ),
+
+          exit => exit.remove()
+        );
+
+      root.selectAll("text.y-label")
+        .data([null])
+        .join("text")
+        .attr("class", "axis-label y-label")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -innerHeight / 2)
+        .attr("y", -55)
+        .attr("text-anchor", "middle")
+        .text("PROSJEČNI BODOVI");
     }
 
     function constructorLogo(team) {
@@ -806,10 +1078,12 @@
         .on("mouseenter", (_, d) => {
           highlightedConstructor = d.team;
           applyConstructorHighlight();
+          highlightAverageConstructor(d.team);
         })
         .on("mouseleave", () => {
           highlightedConstructor = null;
           applyConstructorHighlight();
+          highlightAverageConstructor(null);
         })
         .on("click", (_, d) => toggleConstructor(d.team));
 
@@ -866,11 +1140,11 @@
             .attr("class", "legend-item")
             .style("--color", d => getConstructorColor(d.team))
             .style("opacity", 0)
-            .html(d => `<span class="swatch"></span><span>${d.team} ${Math.round(d.visibleTotal)}</span>`)
+            .html(d => `<span class="swatch"></span><span>${d.team} ${d.visibleTotal}</span>`)
             .call(enter => enter.transition().duration(350).style("opacity", 1)),
           update => update
             .style("--color", d => getConstructorColor(d.team))
-            .html(d => `<span class="swatch"></span><span>${d.team} ${Math.round(d.visibleTotal)}</span>`),
+            .html(d => `<span class="swatch"></span><span>${d.team} ${d.visibleTotal}</span>`),
           exit => exit.call(exit => exit.transition().duration(250).style("opacity", 0).remove())
         )
         .classed("selected", d => selectedConstructors.has(d.team))
@@ -878,10 +1152,12 @@
         .on("mouseenter", (_, d) => {
           highlightedConstructor = d.team;
           applyConstructorHighlight();
+          highlightAverageConstructor(d.team);
         })
         .on("mouseleave", () => {
           highlightedConstructor = null;
           applyConstructorHighlight();
+          highlightAverageConstructor(null);
         })
         .on("click", (_, d) => toggleConstructor(d.team));
     }
@@ -906,10 +1182,12 @@
         .on("mouseenter", (_, d) => {
           highlightedConstructor = d.team;
           applyConstructorHighlight();
+          highlightAverageConstructor(d.team);
         })
         .on("mouseleave", () => {
           highlightedConstructor = null;
           applyConstructorHighlight();
+          highlightAverageConstructor(null);
         })
         .on("click", (_, d) => toggleConstructor(d.team));
 
@@ -927,10 +1205,12 @@
         .on("mouseenter", (_, d) => {
           highlightedConstructor = d.team;
           applyConstructorHighlight();
+          highlightAverageConstructor(d.team);
         })
         .on("mouseleave", () => {
           highlightedConstructor = null;
           applyConstructorHighlight();
+          highlightAverageConstructor(null);
         })
         .on("click", (_, d) => toggleConstructor(d.team));
     }
@@ -945,7 +1225,7 @@
         </div>
         <div class="podium-info">
           <strong>${d.team}</strong>
-          <span>${Math.round(d.visibleTotal)} bodova</span>
+          <span>${d.visibleTotal} bodova</span>
         </div>
       `;
     }
@@ -956,12 +1236,12 @@
         <span class="standing-stripe" style="background:${c}"></span>
         <span class="standing-rank">${rank}</span>
         <span class="standing-name">${d.team}</span>
-        <span class="standing-points">${Math.round(d.visibleTotal)}</span>
+        <span class="standing-points">${d.visibleTotal}</span>
       `;
     }
 
     function standingHTML(d, rank) {
-      const c = d.isChampion ? "#f4c542" : driverColor(d.driver);
+      const c = driverColor(d.driver);
       return `
         <span class="standing-stripe" style="--color:${c}; background:${c}"></span>
         <span class="standing-rank">${rank}</span>
@@ -986,6 +1266,17 @@
 
       constructorsChart.selectAll(".constructor-dot")
         .style("opacity", d => highlightedConstructor && d.team !== highlightedConstructor ? 0.1 : 1);
+    }
+
+    function highlightAverageConstructor(team) {
+      const normalizedTeam = team ? normalizeAverageTeam(team) : null;
+
+      averageConstructorsChart.selectAll(".average-bar")
+        .classed("dimmed", d => normalizedTeam && d.team !== normalizedTeam)
+        .classed("highlighted", d => normalizedTeam && d.team === normalizedTeam);
+
+      averageConstructorsChart.selectAll(".average-value")
+        .style("opacity", d => normalizedTeam && d.team !== normalizedTeam ? 0.25 : 1);
     }
 
     function toggleDriver(driver) {
@@ -1066,7 +1357,7 @@
       playBtn.click();
     });
 
-    loadBtn.addEventListener("click", loadData);
+
     yearSelect.addEventListener("change", loadData);
     viewSelect.addEventListener("change", () => currentData && render(currentData));
     sortSelect.addEventListener("change", () => currentData && render(currentData));
@@ -1076,7 +1367,12 @@
       }
       currentData && render(currentData);
     });
-    window.addEventListener("resize", () => currentData && render(currentData));
+    window.addEventListener("resize", () => {
+      if (currentData) {
+        render(currentData);
+        renderAverageConstructorsChart();
+      }
+    });
 
     loadData();
   </script>

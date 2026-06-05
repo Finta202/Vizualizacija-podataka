@@ -61,7 +61,7 @@
 
     .controls {
       display: grid;
-      grid-template-columns: 220px 290px 220px 190px 210px;
+      grid-template-columns: 220px 290px 220px 190px;
       gap: 28px;
       align-items: end;
       padding: 22px;
@@ -233,12 +233,32 @@
 
     .legend {
       height: 500px;
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 7px;
       padding-top: 12px;
+      padding-right: 6px;
+    }
+
+    .legend::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .legend::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.04);
+      border-radius: 999px;
+    }
+
+    .legend::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.22);
+      border-radius: 999px;
+    }
+
+    .legend::-webkit-scrollbar-thumb:hover {
+      background: rgba(255,255,255,0.35);
     }
 
     .legend-item {
@@ -483,4 +503,60 @@
       .podium { grid-template-columns: 1fr; }
       .podium-card.place-1, .podium-card.place-2, .podium-card.place-3 { order: initial; }
       .standings-list { grid-template-columns: 1fr; }
+    }
+
+    /* =========================
+   AVERAGE CONSTRUCTORS CHART
+   ========================= */
+
+    #averageConstructorsChart {
+      width: 100%;
+      height: 520px;
+      display: block;
+      overflow: visible;
+    }
+
+    .average-bar {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .average-bar:hover {
+      opacity: 0.85;
+    }
+
+    .average-value {
+      pointer-events: none;
+      font-weight: 700;
+    }
+
+    .average-root .grid line {
+      stroke: rgba(255,255,255,0.08);
+    }
+
+    .average-root .axis text {
+      fill: #ffffff;
+    }
+
+    .average-root .axis path,
+    .average-root .axis line {
+      stroke: rgba(255,255,255,0.2);
+    }
+
+    .average-bar.dimmed {
+      opacity: 0.18;
+    }
+
+    .average-bar.highlighted {
+      opacity: 1;
+      filter: drop-shadow(0 0 10px rgba(255,255,255,0.45));
+    }
+
+    .average-bar-group.dimmed {
+      opacity: 0.18;
+    }
+
+    .average-bar-group.highlighted {
+      opacity: 1;
+      filter: drop-shadow(0 0 10px rgba(255,255,255,0.45));
     }
